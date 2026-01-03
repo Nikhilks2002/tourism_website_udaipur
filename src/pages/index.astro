@@ -1,0 +1,26 @@
+---
+import "../styles/global.css";
+import Navbar from "../components/Navbar.jsx";
+import Hero from "../components/Hero.jsx";
+import About from "../components/About.astro";
+import Places from "../components/Places.jsx";
+import Gallery from "../components/Gallery.jsx";
+import Events from "../components/Events.astro";
+import TravelTips from "../components/TravelTips.astro";
+import Food from "../components/Food.astro";
+import Contact from "../components/Contact.astro"; // <-- import contact
+import TravelBooking from "../components/TravelBooking.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Navbar client:load />
+<Hero client:load />
+<About />
+<Places client:load />
+<Gallery client:load />
+<Events />
+<TravelTips />
+<Food />
+<TravelBooking /> 
+<Contact /> 
+<Footer />

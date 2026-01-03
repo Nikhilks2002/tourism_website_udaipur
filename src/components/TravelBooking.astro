@@ -1,0 +1,61 @@
+---
+import "../styles/travelBooking.css";
+
+const udaipurPlaces = [
+  "City Palace",
+  "Lake Pichola",
+  "Sajjangarh Fort",
+  "Jag Mandir",
+  "Bagore Ki Haveli",
+  "Saheliyon Ki Bari",
+  "Shilpgram"
+];
+
+const paymentMethods = ["Card", "UPI", "Cash"];
+---
+
+<section class="travel-booking" id="booking">
+  <h2 class="section-title">Book Your Tour</h2>
+
+  <form id="bookingForm" class="minimal-form">
+    <!-- Select Place -->
+    <div class="form-group">
+      <label for="placeSelect">Choose Place</label>
+      <select id="placeSelect" required>
+        <option value="">Select Place</option>
+        {udaipurPlaces.map(place => <option value={place}>{place}</option>)}
+      </select>
+    </div>
+
+    <!-- Arrival Date -->
+    <div class="form-group">
+      <label for="arrivalDate">Arrival Date</label>
+      <input type="date" id="arrivalDate" required />
+    </div>
+
+    <!-- Payment -->
+    <div class="form-group">
+      <label for="paymentMethod">Payment Method</label>
+      <select id="paymentMethod" required>
+        <option value="">Select Payment</option>
+        {paymentMethods.map(method => <option value={method}>{method}</option>)}
+      </select>
+    </div>
+
+    <button type="submit" class="submit-btn">Book Now</button>
+  </form>
+
+  <p id="thankYou" class="hidden">Thank you for booking your tour! 🎉</p>
+</section>
+
+<script is:inline>
+  const bookingForm = document.getElementById("bookingForm");
+  const thankYou = document.getElementById("thankYou");
+
+  bookingForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    bookingForm.reset();
+    thankYou.classList.remove("hidden");
+    setTimeout(() => thankYou.classList.add("hidden"), 5000);
+  });
+</script>

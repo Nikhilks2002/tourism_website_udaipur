@@ -1,0 +1,56 @@
+---
+import "../styles/contact.css";
+---
+
+<section id="contact" class="travel-booking">
+  <h2 class="section-title">Get in Touch</h2>
+  <form id="contactForm" class="minimal-form">
+    <div class="form-group">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" required />
+    </div>
+
+    <div class="form-group">
+      <label for="email">Your Email</label>
+      <input type="email" id="email" required />
+    </div>
+
+    <div class="form-group">
+      <label for="message">Your Message</label>
+      <textarea id="message" rows="6" required></textarea>
+    </div>
+
+    <button type="submit" class="submit-btn">Send Message</button>
+    <p id="thankYou">Thank you! Your message has been sent.</p>
+  </form>
+
+  <script type="module">
+    const form = document.getElementById("contactForm");
+    const thankYou = document.getElementById("thankYou");
+
+    thankYou.classList.add("hidden");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !email || !message) {
+        alert("Please fill out all fields.");
+        return;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        alert("Please enter a valid email address.");
+        return;
+      }
+
+      form.reset();
+      thankYou.classList.remove("hidden");
+      thankYou.classList.add("show");
+    });
+  </script>
+</section>

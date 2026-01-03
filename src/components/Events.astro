@@ -1,0 +1,37 @@
+---
+import "../styles/events.css";
+
+const events = [
+  { name: "Mewar Festival", desc: "Celebrated in March, marking the advent of spring with cultural performances, processions, and traditional rituals.", date: "March" },
+  { name: "Shilpgram Crafts Fair", desc: "A December event showcasing Rajasthani and Indian crafts, folk music, and dance in the beautiful Shilpgram village.", date: "December" },
+  { name: "Gangaur Festival", desc: "Dedicated to Goddess Gauri, celebrated with colorful processions, traditional songs, and women in festive attire.", date: "March-April" },
+  { name: "Diwali Festival", desc: "The Festival of Lights celebrated with fireworks, decorations, and special cultural performances across Udaipur.", date: "Oct-Nov" },
+  { name: "Udaipur World Music Festival", desc: "An annual music festival featuring international and Indian artists performing at scenic lakeside venues.", date: "January" },
+  { name: "Shree Eklingji Festival", desc: "Devotional festival held at the Eklingji temple with rituals, traditional music, and local cultural events.", date: "February" },
+  { name: "Summer Festival", desc: "Organized by the Rajasthan Tourism Board in May, featuring folk dance, music, and craft exhibitions.", date: "May" },
+  { name: "Christmas & New Year", desc: "Lakeside celebrations with music, dance, and spectacular fireworks attracting both locals and tourists.", date: "Dec-Jan" }
+];
+---
+
+<section id="events" class="events-section">
+  <div class="container">
+    <h2 class="section-title">Festivals & Events in Udaipur</h2>
+    <p class="events-intro">
+      Experience Udaipur’s rich culture, royal heritage, and vibrant celebrations by joining these iconic festivals and events.
+    </p>
+
+    <div class="events-grid">
+      {events.map((event, index) => (
+        <div class="event-card" style={`animation-delay: ${index * 0.15}s`}>
+          <h3>{event.name}</h3>
+          <p>{event.desc}</p>
+          <span class="event-date">{event.date}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="events-btn-wrapper">
+      <a href="#travel-booking" class="btn-booking">Book Your Trip</a>
+    </div>
+  </div>
+</section>

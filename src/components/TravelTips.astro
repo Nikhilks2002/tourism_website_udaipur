@@ -1,0 +1,39 @@
+---
+import { useState } from "react";
+import "../styles/travelTips.css"
+
+const tips = [
+  "Carry comfortable shoes when exploring Udaipur's palaces, lakes, and narrow streets. You’ll be walking a lot, so make comfort your priority.",
+  "The best time to visit Udaipur is between October and March, as the weather is pleasant, perfect for sightseeing and outdoor activities.",
+  "Don’t miss trying authentic Rajasthani cuisine such as Dal Baati Churma, Gatte ki Sabzi, and Laal Maas, which reflect the local flavors.",
+  "Book your boat rides on Lake Pichola in advance to avoid long waits, especially during peak tourist seasons and weekends.",
+  "Respect local customs when visiting temples, heritage sites, and rural areas. Always dress modestly and behave respectfully.",
+  "Carry a water bottle to stay hydrated while exploring the city, as walking under the sun can be tiring, especially in summers.",
+  "Apply sunscreen and wear a hat when visiting outdoor attractions to protect your skin from sunburn during daytime sightseeing.",
+  "Keep your camera ready to capture stunning palace architectures, lake views, and sunset moments — Udaipur is incredibly photogenic.",
+  "Carry a small backpack with essentials such as water, snacks, a map, phone, and a light jacket for comfort during long trips.",
+  "Download offline maps and navigation apps, as some areas in Udaipur may have poor internet connectivity, especially near heritage sites."
+];
+---
+
+<section id="tips" class="tips-section">
+  <div class="container">
+    <h2 class="section-title">Travel Tips</h2>
+    <div class="tips-grid">
+      {tips.slice(0, 8).map((tip, index) => (
+        <div class="tip-card" key={index}>
+          {tip}
+        </div>
+      ))}
+    </div>
+    <button class="show-more-btn" onClick={() => {
+      const grid = document.querySelector(".tips-grid");
+      grid.innerHTML = tips.map((tip) => `
+        <div class="tip-card">${tip}</div>
+      `).join("");
+      document.querySelector(".show-more-btn").style.display = "none";
+    }}>
+      Show More Tips
+    </button>
+  </div>
+</section>
